@@ -26,6 +26,17 @@ cd ~/dotfiles
 | Services | NetworkManager, bluetooth, keyd, earlyoom, and sddm (only if no other login screen is set up); masks dunst so swaync owns notifications |
 | Links | symlinks every path in `links.txt` to `home/<path>` and sets the wallpaper |
 
+### Installing over another Hyprland setup (e.g. Illogical Impulse / end-4)
+
+- Its configs (`~/.config/hypr`, fish, foot, starship, fastfetch, btop) are **moved** to
+  `~/.local/share/dotfiles-backup/<time>/`, not deleted. Its Quickshell config
+  (`~/.config/quickshell/ii`) is left in place but no longer started.
+- Packages it already provides under its own build (its quickshell, `hyprland-git`, …)
+  are skipped instead of causing pacman conflicts.
+- Hyprland must be **0.57 or newer** (this config is Lua). The installer warns if not.
+- To go back: `cp -a ~/.local/share/dotfiles-backup/<time>/.config/hypr ~/.config/` etc.
+  after removing the symlinks.
+
 ## Day to day
 
 The configs are **symlinks into this repo**, so an edit you make in `~/.config/hypr`, `~/.config/waybar` and so on is already an edit to `~/dotfiles`. To save a change:

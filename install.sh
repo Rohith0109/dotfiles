@@ -24,6 +24,20 @@ done
 say()  { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m  ! %s\033[0m\n' "$*"; }
 list() { grep -vE '^\s*(#|$)' "$1" | awk '{print $1}'; }   # strip comments / blank lines
+# Drop packages the system already provides under another build (e.g. Illogical Impulse's
+# own quickshell, or hyprland-git): installing ours would hit a pacman conflict prompt.
+needed() {
+    local p base
+    for p in "$@"; do
+        base="${p%-git}"
+        if pacman -T "$p" >/dev/null || { [ "$base" != "$p" ] && pacman -T "$base" >/dev/null; }; then
+            if pacman -Qq "$p" >/dev/null 2>&1; then echo "$p"   # same package: let --needed handle it
+            else warn "skipping $p: ${base} is already installed as a different build" >&2; fi
+        else
+            echo "$p"
+        fi
+    done
+}
 
 [ "$(id -u)" -ne 0 ] || { echo "Run as your normal user, not root (sudo is used where needed)." >&2; exit 1; }
 
@@ -68,7 +82,7 @@ command -v pacman >/dev/null || { echo "This installer is for Arch Linux (pacman
 # ------------------------------------------------------------- packages --
 say "Installing desktop packages (official repos)"
 sudo pacman -Syu --needed --noconfirm base-devel git
-sudo pacman -S --needed --noconfirm $(list "$DOT/packages/desktop-repo.txt")
+sudo pacman -S --needed --noconfirm $(needed $(list "$DOT/packages/desktop-repo.txt"))
 
 if ! command -v yay >/dev/null; then
     say "Bootstrapping yay (AUR helper)"
@@ -79,7 +93,14 @@ if ! command -v yay >/dev/null; then
 fi
 
 say "Installing desktop packages (AUR)"
-yay -S --needed --noconfirm $(list "$DOT/packages/desktop-aur.txt")
+yay -S --needed --noconfirm $(needed $(list "$DOT/packages/desktop-aur.txt"))
+
+# hyprland.lua needs the Lua config API (Hyprland 0.57+)
+hv=$(Hyprland --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
+if [ -z "$hv" ] || [ "$(printf '%s\n' 0.57 "$hv" | sort -V | head -1)" != "0.57" ]; then
+    warn "Hyprland ${hv:-not found} is older than 0.57 — hyprland.lua will NOT load."
+    warn "Upgrade Hyprland (sudo pacman -S hyprland, or update hyprland-git) before logging in."
+fi
 
 if [ "$WITH_APPS" = 1 ]; then
     say "Installing all other apps from the original machine"
