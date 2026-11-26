@@ -25,6 +25,7 @@ cd ~/dotfiles
 | /etc | copies `system/`: keyd Alt/Ctrl swap, zram (RAM/2, zstd), earlyoom, the pacman hook that checks the pinned swaync |
 | Services | NetworkManager, bluetooth, keyd, earlyoom, and sddm (only if no other login screen is set up); masks dunst so swaync owns notifications |
 | Links | symlinks every path in `links.txt` to `home/<path>` and sets the wallpaper |
+| Qt look | writes `~/.config/qtengine/config.json`, Dolphin/kdeglobals colour scheme (WhiteSur dark via Kvantum), Finder-style Dolphin sidebar, Dolphin as the default folder opener |
 
 ### Installing over another Hyprland setup (e.g. Illogical Impulse / end-4)
 

@@ -27,3 +27,4 @@ whitesur-icon-theme
 wps-office
 yay-bin
 yay-bin-debug
+qtengine-git

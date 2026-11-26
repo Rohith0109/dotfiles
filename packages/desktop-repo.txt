@@ -64,6 +64,7 @@ starship
 btop
 fastfetch
 dolphin
+kvantum               # Qt widget style (WhiteSur dark)
 # fonts / theme
 inter-font
 ttf-jetbrains-mono-nerd

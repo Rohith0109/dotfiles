@@ -69,6 +69,76 @@ link_configs() {
     fi
     systemctl --user daemon-reload 2>/dev/null || true
     systemctl --user mask dunst.service 2>/dev/null || true   # swaync owns notifications
+    qt_look
+}
+
+# ------------------------------------------------- Qt apps / Dolphin look --
+# Settings files that apps rewrite themselves (so they can't be symlinks): written here.
+qt_look() {
+    say "Qt apps / Dolphin: WhiteSur dark (Kvantum), Finder-style sidebar"
+    local q="$HOME/.config/qtengine/config.json"
+    mkdir -p "$(dirname "$q")"
+    [ -f "$q" ] && cp "$q" "$q.bak-$(date +%Y%m%d)"
+    cat > "$q" <<EOF
+{
+    "theme": {
+        "colorScheme": "$HOME/.local/share/color-schemes/WhiteSurDark.colors",
+        "iconTheme": "WhiteSur-dark",
+        "style": "kvantum",
+        "font": { "family": "Inter", "size": 11, "weight": -1 },
+        "fontFixed": { "family": "JetBrainsMono Nerd Font", "size": 11, "weight": -1 }
+    },
+    "misc": { "menusHaveIcons": false, "singleClickActivate": false, "shortcutsForContextMenus": true }
+}
+EOF
+    command -v kwriteconfig6 >/dev/null || { warn "kwriteconfig6 missing (install dolphin first)"; return 0; }
+    local k=kwriteconfig6 d="$HOME/.config/dolphinrc" g="$HOME/.config/kdeglobals"
+    # KDE apps pick their palette from their own colour-scheme setting, which overrides
+    # qtengine — without these, Dolphin falls back to a light scheme.
+    $k --file "$g" --group General  --key ColorScheme WhiteSurDark
+    $k --file "$g" --group Icons    --key Theme WhiteSur-dark
+    $k --file "$g" --group KDE      --key widgetStyle kvantum
+    $k --file "$d" --group UiSettings --key ColorScheme WhiteSurDark
+    $k --file "$d" --group MainWindow --key MenuBar Disabled
+    $k --file "$d" --group General  --key ShowFullPath false
+    $k --file "$d" --group General  --key EditableUrl false
+    $k --file "$d" --group General  --key ShowStatusBar Disabled
+    $k --file "$d" --group General  --key ShowZoomSlider false
+    $k --file "$d" --group General  --key ShowSelectionToggle false
+    $k --file "$d" --group IconsMode --key IconSize 64
+    $k --file "$d" --group IconsMode --key PreviewSize 64
+    $k --file "$d" --group PlacesPanel --key IconSize 16
+    command -v xdg-mime >/dev/null && xdg-mime default org.kde.dolphin.desktop inode/directory
+    # Finder-like sidebar: favourites, hide Remote / Recent / Tags / Search groups.
+    # The file only exists after Dolphin has run once; re-run --link-only after that.
+    local x="$HOME/.local/share/user-places.xbel"
+    if [ -f "$x" ] && ! grep -q "file://$HOME/Downloads\"" "$x"; then
+        cp "$x" "$x.bak-$(date +%Y%m%d)"
+        python3 - "$x" "$HOME" <<'PY'
+import sys
+p, home = sys.argv[1], sys.argv[2]
+s = open(p).read()
+for g in ("Remote", "RecentlySaved", "Tags", "SearchFor"):
+    s = s.replace(f"<GroupState-{g}-IsHidden>false", f"<GroupState-{g}-IsHidden>true")
+items = [("Desktop","user-desktop"),("Documents","folder-documents"),("Downloads","folder-download"),
+         ("Pictures","folder-pictures"),("Music","folder-music"),("Videos","folder-videos")]
+bm = "".join(f''' <bookmark href="file://{home}/{n}">
+  <title>{n}</title>
+  <info>
+   <metadata owner="http://freedesktop.org">
+    <bookmark:icon name="{i}"/>
+   </metadata>
+  </info>
+ </bookmark>
+''' for n, i in items)
+anchor = ' <bookmark href="remote:/">'
+s = s.replace(anchor, bm + anchor, 1) if anchor in s else s.replace("</xbel>", bm + "</xbel>")
+open(p, "w").write(s)
+PY
+        echo "  sidebar favourites added"
+    elif [ ! -f "$x" ]; then
+        warn "open Dolphin once, then run ./install.sh --link-only to set its sidebar"
+    fi
 }
 
 if [ "$MODE" = "link" ]; then

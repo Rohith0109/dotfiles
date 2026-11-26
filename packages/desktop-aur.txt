@@ -5,3 +5,4 @@ app2unit              # app launcher used by keybinds
 caelestia-cli         # `caelestia` command: special workspaces, record, clipboard, emoji
 # Cursor theme "sweet-cursors" is set in hyprland.lua but was not installed on the
 # original machine (it fell back to the default cursor).
+qtengine-git          # Qt platform theme that reads ~/.config/qtengine/config.json

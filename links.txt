@@ -19,3 +19,7 @@
 .config/systemd/user/wayland-wm@hyprland.desktop.service.d/no-swap.conf
 .local/share/nwg-dock-hyprland/images
 .local/share/wallpapers/Allocraft-Wallpaper-4K.png
+# Qt / Dolphin look (WhiteSur dark, Kvantum); install.sh also writes qtengine + dolphinrc settings
+.config/Kvantum/WhiteSurDark
+.config/Kvantum/kvantum.kvconfig
+.local/share/color-schemes/WhiteSurDark.colors
