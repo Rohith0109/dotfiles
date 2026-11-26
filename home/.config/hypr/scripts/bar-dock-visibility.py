@@ -121,11 +121,19 @@ def show(name, on):
 
 # ------------------------------------------------------------------ state --
 def covered_workspaces():
-    """Workspace ids that have a fullscreen or maximised window."""
-    ids = {w["id"] for w in hypr("j/workspaces") if w.get("hasfullscreen")}
-    ids |= {c["workspace"]["id"] for c in hypr("j/clients")
+    """Workspace names that have a fullscreen or maximised window."""
+    # By name: Hyprland 0.57 JSON has no "id" for special workspaces.
+    ids = {w.get("name") for w in hypr("j/workspaces") if w.get("hasfullscreen")}
+    ids |= {c["workspace"].get("name") for c in hypr("j/clients")
             if (c.get("fullscreen") or 0) > 0}
-    return ids
+    return ids - {None, ""}
+
+
+def active_ws(mon):
+    """The workspace actually in front on a monitor: an open special workspace
+    (Super+M / R / S scratchpads) sits over the normal one, so judge by it."""
+    sp = (mon.get("specialWorkspace") or {}).get("name") or ""
+    return sp or mon["activeWorkspace"]["name"]
 
 
 def main():
@@ -149,7 +157,7 @@ def main():
                 mons, cov = hypr("j/monitors"), covered_workspaces()
                 state_t, dirty = time.time(), False
             focused = next((m for m in mons if m.get("focused")), mons[0])
-            if focused["activeWorkspace"]["id"] not in cov:
+            if active_ws(focused) not in cov:
                 show("bar", True); show("dock", True)
                 bar_on = dock_on = None
                 poll = IDLE_POLL
