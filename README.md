@@ -1,6 +1,6 @@
 # dotfiles: macOS-style Hyprland desktop (Arch Linux)
 
-A Hyprland 0.57+ desktop made to look and feel like macOS. It has a Waybar menu bar, an nwg-dock dock, an nwg-drawer Launchpad, a patched swaync notification centre, a custom Control Centre and Wi-Fi/Bluetooth/Sound/Battery menus, glass blur with depth, a Quickshell desktop clock, and a left Alt⇄Ctrl swap.
+A Hyprland 0.57+ desktop made to look and feel like macOS. It has a Quickshell Spotlight (Super+Space: apps, files, calculator, web), a Waybar menu bar, an nwg-dock dock, an nwg-drawer Launchpad, a patched swaync notification centre, a custom Control Centre and Wi-Fi/Bluetooth/Sound/Battery menus, glass blur with depth, a Quickshell desktop clock, and a left Alt⇄Ctrl swap.
 
 ## New machine
 
@@ -25,7 +25,7 @@ cd ~/dotfiles
 | /etc | copies `system/`: keyd Alt/Ctrl swap, zram (RAM/2, zstd), earlyoom, the pacman hook that checks the pinned swaync |
 | Services | NetworkManager, bluetooth, keyd, earlyoom, and sddm (only if no other login screen is set up); masks dunst so swaync owns notifications |
 | Links | symlinks every path in `links.txt` to `home/<path>` and sets the wallpaper |
-| Qt look | Spotlight (KRunner, centred, WhiteSur dark, filename index of the usual folders); writes `~/.config/qtengine/config.json`, Dolphin/kdeglobals colour scheme (WhiteSur dark via Kvantum), Finder-style Dolphin sidebar, Dolphin as the default folder opener |
+| Qt look | Spotlight file index (baloo, filenames in the usual folders); writes `~/.config/qtengine/config.json`, Dolphin/kdeglobals colour scheme (WhiteSur dark via Kvantum), Finder-style Dolphin sidebar, Dolphin as the default folder opener |
 
 ### Installing over another Hyprland setup (e.g. Illogical Impulse / end-4)
 

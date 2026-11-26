@@ -65,8 +65,7 @@ btop
 fastfetch
 dolphin
 kvantum               # Qt widget style (WhiteSur dark)
-plasma-workspace      # krunner = Spotlight (Super+Space)
-baloo                 # file search for Spotlight
+baloo                 # file index for Spotlight (Super+Space)
 # fonts / theme
 inter-font
 ttf-jetbrains-mono-nerd
