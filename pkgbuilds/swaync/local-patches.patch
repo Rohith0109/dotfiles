@@ -1,0 +1,363 @@
+diff --git a/data/ui/notification.blp b/data/ui/notification.blp
+index d37a210..e73065f 100644
+--- a/data/ui/notification.blp
++++ b/data/ui/notification.blp
+@@ -50,11 +50,12 @@ template $SwayNotificationCenterNotification: Adw.Bin {
+               Box {
+                 // Box with images/icons
+                 Overlay {
++                  // local patch: icon lines up with the title (macOS), not the middle
+                   halign: center;
+-                  valign: center;
++                  valign: start;
+ 
+                   child: Image img {
+-                    valign: center;
++                    valign: start;
+                     overflow: hidden;
+ 
+                     styles [
+diff --git a/src/configSchema.json b/src/configSchema.json
+index c6924a1..c536680 100644
+--- a/src/configSchema.json
++++ b/src/configSchema.json
+@@ -402,6 +402,9 @@
+         "^label(#[a-zA-Z0-9_-]{1,}){0,1}?$": {
+           "$ref": "#/widgets/label"
+         },
++        "^calendar(#[a-zA-Z0-9_-]{1,}){0,1}?$": {
++          "$ref": "#/widgets/calendar"
++        },
+         "^mpris(#[a-zA-Z0-9_-]{1,}){0,1}?$": {
+           "$ref": "#/widgets/mpris"
+         },
+@@ -475,6 +478,12 @@
+         }
+       }
+     },
++    "calendar": {
++      "type": "object",
++      "description": "Local patch: macOS-style month calendar",
++      "additionalProperties": false,
++      "properties": {}
++    },
+     "label": {
+       "type": "object",
+       "description": "A generic widget that allows the user to add custom text",
+diff --git a/src/controlCenter/widgets/calendar/calendar.vala b/src/controlCenter/widgets/calendar/calendar.vala
+new file mode 100644
+index 0000000..26c75bb
+--- /dev/null
++++ b/src/controlCenter/widgets/calendar/calendar.vala
+@@ -0,0 +1,162 @@
++namespace SwayNotificationCenter.Widgets {
++    /*
++     * Local patch: macOS-style month calendar for the Notification Center.
++     * Monday-first grid, bold month + grey year header, ‹ Today › navigation,
++     * filled circle on today, greyed days of the neighbouring months (click = jump).
++     * Resets to the current month every time the panel is shown.
++     *
++     * CSS: .widget-calendar, .cal-month, .cal-year, .cal-nav, .cal-today-btn(.away),
++     *      .cal-wd(.weekend), .cal-day(.weekend|.other|.today)
++     */
++    public class Calendar : BaseWidget {
++        public override string widget_name {
++            get {
++                return "calendar";
++            }
++        }
++
++        private Gtk.Label month_label;
++        private Gtk.Label year_label;
++        private Gtk.Button today_button;
++        private Gtk.Grid days;
++        private int view_year;
++        private int view_month;   // 1..12
++
++        private const string[] WEEKDAYS = { "M", "T", "W", "T", "F", "S", "S" };
++
++        public Calendar (string suffix) {
++            base (suffix);
++            set_orientation (Gtk.Orientation.VERTICAL);
++
++            var header = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
++            header.add_css_class ("cal-header");
++            var title = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
++            title.set_hexpand (true);
++            month_label = new Gtk.Label (null);
++            month_label.add_css_class ("cal-month");
++            year_label = new Gtk.Label (null);
++            year_label.add_css_class ("cal-year");
++            title.append (month_label);
++            title.append (year_label);
++            header.append (title);
++
++            var prev = nav_button ("‹", "cal-nav");
++            prev.clicked.connect (() => shift (-1));
++            today_button = nav_button ("Today", "cal-today-btn");
++            today_button.clicked.connect (go_today);
++            var next = nav_button ("›", "cal-nav");
++            next.clicked.connect (() => shift (1));
++            header.append (prev);
++            header.append (today_button);
++            header.append (next);
++            append (header);
++
++            var weekdays = new Gtk.Grid ();
++            weekdays.set_column_homogeneous (true);
++            for (int i = 0; i < 7; i++) {
++                var l = new Gtk.Label (WEEKDAYS[i]);
++                l.add_css_class ("cal-wd");
++                if (i >= 5) {
++                    l.add_css_class ("weekend");
++                }
++                weekdays.attach (l, i, 0, 1, 1);
++            }
++            append (weekdays);
++
++            days = new Gtk.Grid ();
++            days.set_column_homogeneous (true);
++            days.set_row_homogeneous (true);
++            append (days);
++
++            var scroll = new Gtk.EventControllerScroll (
++                Gtk.EventControllerScrollFlags.VERTICAL | Gtk.EventControllerScrollFlags.DISCRETE);
++            scroll.scroll.connect ((dx, dy) => {
++                shift (dy > 0 ? 1 : -1);
++                return true;
++            });
++            days.add_controller (scroll);
++
++            // Back to the current month whenever the Notification Center opens
++            map.connect (go_today);
++            go_today ();
++        }
++
++        private static Gtk.Button nav_button (string text, string css) {
++            var b = new Gtk.Button.with_label (text);
++            b.add_css_class (css);
++            b.set_focus_on_click (false);
++            b.set_valign (Gtk.Align.CENTER);
++            return b;
++        }
++
++        private void go_today () {
++            var now = new DateTime.now_local ();
++            view_year = now.get_year ();
++            view_month = now.get_month ();
++            render ();
++        }
++
++        private void shift (int months) {
++            int m = view_month - 1 + months;
++            view_year += (int) Math.floor (m / 12.0);
++            view_month = ((m % 12) + 12) % 12 + 1;
++            render ();
++        }
++
++        private void render () {
++            var now = new DateTime.now_local ();
++            var first = new DateTime.local (view_year, view_month, 1, 0, 0, 0);
++            month_label.set_label (first.format ("%B"));
++            year_label.set_label (view_year.to_string ());
++
++            bool away = view_year != now.get_year () || view_month != now.get_month ();
++            if (away) {
++                today_button.add_css_class ("away");
++            } else {
++                today_button.remove_css_class ("away");
++            }
++
++            Gtk.Widget ?child = days.get_first_child ();
++            while (child != null) {
++                Gtk.Widget ?next = child.get_next_sibling ();
++                days.remove (child);
++                child = next;
++            }
++
++            int lead = first.get_day_of_week () - 1;   // Mon=1 .. Sun=7 -> 0..6
++            int dim = Date.get_days_in_month ((DateMonth) view_month, (DateYear) view_year);
++            int cells = (int) Math.ceil ((lead + dim) / 7.0) * 7;
++            var start = first.add_days (-lead);
++            for (int i = 0; i < cells; i++) {
++                var day = start.add_days (i);
++                var b = new Gtk.Button.with_label (day.get_day_of_month ().to_string ());
++                b.add_css_class ("cal-day");
++                b.set_focus_on_click (false);
++                b.set_halign (Gtk.Align.CENTER);   // keep a circle, not a pill
++                b.set_valign (Gtk.Align.CENTER);
++                if (i % 7 >= 5) {
++                    b.add_css_class ("weekend");
++                }
++                bool in_month = day.get_month () == view_month;
++                if (!in_month) {
++                    b.add_css_class ("other");
++                }
++                if (day.get_year () == now.get_year ()
++                    && day.get_day_of_year () == now.get_day_of_year ()) {
++                    b.add_css_class ("today");
++                }
++                b.set_tooltip_text (day.format ("%A, %-d %B %Y"));
++                if (!in_month) {
++                    int y = day.get_year ();
++                    int mo = day.get_month ();
++                    b.clicked.connect (() => {
++                        view_year = y;
++                        view_month = mo;
++                        render ();
++                    });
++                }
++                days.attach (b, i % 7, i / 7, 1, 1);
++            }
++        }
++    }
++}
+diff --git a/src/controlCenter/widgets/factory.vala b/src/controlCenter/widgets/factory.vala
+index 7f4b9d9..0a69763 100644
+--- a/src/controlCenter/widgets/factory.vala
++++ b/src/controlCenter/widgets/factory.vala
+@@ -48,6 +48,9 @@ namespace SwayNotificationCenter.Widgets {
+             case "inhibitors":
+                 widget = new Inhibitors (suffix);
+                 break;
++            case "calendar":
++                widget = new Calendar (suffix);
++                break;
+             default:
+                 warning ("Could not find widget: \"%s\"!", key);
+                 return null;
+diff --git a/src/meson.build b/src/meson.build
+index 7b9700f..277e926 100644
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -35,6 +35,8 @@ widget_sources = [
+   'controlCenter/widgets/dnd/dnd.vala',
+   # Widget: Label
+   'controlCenter/widgets/label/label.vala',
++  # Widget: Calendar (local patch)
++  'controlCenter/widgets/calendar/calendar.vala',
+   # Widget: MPRIS
+   'controlCenter/widgets/mpris/mpris.vala',
+   'controlCenter/widgets/mpris/interfaces.vala',
+diff --git a/src/notification/notification.vala b/src/notification/notification.vala
+index 3d2bfa3..a31d443 100644
+--- a/src/notification/notification.vala
++++ b/src/notification/notification.vala
+@@ -672,6 +672,9 @@ namespace SwayNotificationCenter {
+                         revealer.disconnect (id);
+                         remove_notification.callback ();
+                     });
++                    if (notification_type == NotificationType.CONTROL_CENTER) {
++                        revealer.set_transition_type (Gtk.RevealerTransitionType.SLIDE_UP);
++                    }
+                     revealer.set_reveal_child (false);
+                     yield;
+                 }
+diff --git a/src/notificationGroup/notificationGroup.vala b/src/notificationGroup/notificationGroup.vala
+index b0f7efa..30b872b 100644
+--- a/src/notificationGroup/notificationGroup.vala
++++ b/src/notificationGroup/notificationGroup.vala
+@@ -50,9 +50,11 @@ namespace SwayNotificationCenter {
+             // Remove Animation
+             animation_target = new AnimationValueTarget (1.0f, animation_value_changed);
+             remove_animation = new Adw.TimedAnimation (this, 1.0, 0.0,
+-                                                       Constants.ANIMATION_DURATION,
++                                                       REMOVE_DURATION,
+                                                        animation_target.get_animation_target ());
+-            remove_animation.set_easing (Adw.Easing.EASE_IN_OUT_CUBIC);
++            remove_animation.set_easing (Adw.Easing.LINEAR);
++            // local patch: measure/allocate ourselves (slide out, then collapse)
++            set_layout_manager (null);
+ 
+             dismissible = new DismissibleWidget ();
+             dismissible.dismissed.connect (() => {
+@@ -219,6 +221,7 @@ namespace SwayNotificationCenter {
+ 
+             set_can_focus (false);
+             set_can_target (false);
++            set_overflow (Gtk.Overflow.HIDDEN);
+ 
+             if (get_mapped () && transition) {
+                 remove_animation_done_id = remove_animation.done.connect ((e) => {
+@@ -244,12 +247,80 @@ namespace SwayNotificationCenter {
+             return true;
+         }
+ 
++        // ---- local patch: macOS-style removal (slide out right, then close the gap) ----
++        private const uint REMOVE_DURATION = 520;
++        private const double SLIDE_PART = 0.55;
++
++        private static double ease_in_out_cubic (double x) {
++            x = double.max (0.0, double.min (1.0, x));
++            return x < 0.5 ? 4 * x * x * x : 1 - Math.pow (-2 * x + 2, 3) / 2;
++        }
++
++        // 0 = in place, 1 = fully slid out
++        private double slide_amount () {
++            double q = 1.0 - animation_target.progress;
++            return ease_in_out_cubic (q / SLIDE_PART);
++        }
++
++        // 1 = full height, 0 = collapsed
++        private double height_factor () {
++            double q = 1.0 - animation_target.progress;
++            if (q <= SLIDE_PART) {
++                return 1.0;
++            }
++            return 1.0 - ease_in_out_cubic ((q - SLIDE_PART) / (1.0 - SLIDE_PART));
++        }
++
++        protected override Gtk.SizeRequestMode get_request_mode () {
++            return Gtk.SizeRequestMode.HEIGHT_FOR_WIDTH;
++        }
++
++        protected override void measure (Gtk.Orientation orientation,
++                                         int for_size,
++                                         out int minimum,
++                                         out int natural,
++                                         out int minimum_baseline,
++                                         out int natural_baseline) {
++            minimum = 0;
++            natural = 0;
++            minimum_baseline = -1;
++            natural_baseline = -1;
++            unowned Gtk.Widget ?child = get_child ();
++            if (child == null || !child.should_layout ()) {
++                return;
++            }
++            child.measure (orientation, for_size,
++                           out minimum, out natural, null, null);
++            if (orientation == Gtk.Orientation.VERTICAL) {
++                double h = height_factor ();
++                minimum = (int) Math.ceil (minimum * h);
++                natural = (int) Math.ceil (natural * h);
++            }
++        }
++
++        protected override void size_allocate (int width, int height, int baseline) {
++            unowned Gtk.Widget ?child = get_child ();
++            if (child == null || !child.should_layout ()) {
++                return;
++            }
++            double s = slide_amount ();
++            if (s <= 0.0 && height_factor () >= 1.0) {
++                child.allocate (width, height, baseline, null);
++                return;
++            }
++            int min, nat;
++            child.measure (Gtk.Orientation.VERTICAL, width, out min, out nat, null, null);
++            Gsk.Transform transform = new Gsk.Transform ().translate (
++                Graphene.Point ().init ((float) (width * s), 0));
++            child.allocate (width, int.max (nat, height), -1, transform);
++        }
++
+         protected override void snapshot (Gtk.Snapshot snapshot) {
+             if (!base.should_layout ()) {
+                 return;
+             }
+ 
+-            snapshot.push_opacity (animation_target.progress);
++            snapshot.push_opacity (1.0 - slide_amount ());
+             base.snapshot (snapshot);
+             snapshot.pop ();
+         }

@@ -1,0 +1,9 @@
+*.bak-*
+*.orig-*
+__pycache__/
+*.pyc
+# build output of pkgbuilds/swaync
+pkgbuilds/*/src/
+pkgbuilds/*/pkg/
+pkgbuilds/*/*.tar.gz
+pkgbuilds/*/*.pkg.tar.zst

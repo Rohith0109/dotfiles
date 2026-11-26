@@ -1,0 +1,21 @@
+# Paths (relative to $HOME) that install.sh symlinks to ~/dotfiles/home/<path>.
+# Directories are linked whole; edit files in ~/dotfiles and the apps see the change.
+.config/hypr
+.config/uwsm
+.config/fish
+.config/foot
+.config/btop
+.config/fastfetch
+.config/starship.toml
+.config/waybar
+.config/swaync
+.config/nwg-dock-hyprland
+.config/nwg-drawer
+.config/swayosd
+.config/quickshell/deskclock
+.config/autostart/blueman.desktop
+.config/autostart/nm-applet.desktop
+.config/systemd/user/swaync.service.d/hyprland-only.conf
+.config/systemd/user/wayland-wm@hyprland.desktop.service.d/no-swap.conf
+.local/share/nwg-dock-hyprland/images
+.local/share/wallpapers/Allocraft-Wallpaper-4K.png

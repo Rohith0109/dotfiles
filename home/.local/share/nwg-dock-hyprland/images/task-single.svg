@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="9" viewBox="0 0 48 9">
+  <!-- macOS-style running indicator: one small soft-white dot -->
+  <circle cx="24" cy="4.5" r="2" fill="#ffffff" fill-opacity="0.72"/>
+</svg>

@@ -1,0 +1,14 @@
+#!/bin/sh
+# pacman hook helper: swaync is a locally patched build pinned with IgnorePkg, so Arch's
+# rebuilds against new library versions never reach it. Check it still links after
+# a library update; if not, say so loudly in the pacman output.
+missing=$(ldd /usr/bin/swaync 2>/dev/null | awk '/not found/{print $1}')
+if [ -n "$missing" ]; then
+    echo "==> WARNING: pinned swaync is BROKEN after this update (missing: $(echo $missing))."
+    echo "==>          Notifications will not work until you rebuild it:"
+    echo "==>          cd ~/dotfiles/pkgbuilds/swaync && makepkg -fsiC   (as your user, not root)"
+else
+    echo "==> swaync (pinned local build): libraries OK. If notifications ever stop,"
+    echo "==> rebuild with: cd ~/dotfiles/pkgbuilds/swaync && makepkg -fsiC"
+fi
+exit 0

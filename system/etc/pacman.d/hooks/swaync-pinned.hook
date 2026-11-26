@@ -1,0 +1,16 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = gtk4
+Target = gtk4-layer-shell
+Target = libadwaita
+Target = glib2
+Target = libgee
+Target = json-glib
+Target = libpulse
+Target = granite7
+
+[Action]
+Description = Checking the pinned swaync build against updated libraries...
+When = PostTransaction
+Exec = /usr/local/share/libalpm/scripts/swaync-pinned-check

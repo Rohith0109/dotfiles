@@ -1,0 +1,186 @@
+// macOS-style menu bar
+{
+    "layer": "overlay",
+    "position": "top",
+    "height": 30,
+    "spacing": 0,
+    "margin-top": 0,
+    "reload_style_on_change": true,
+    // bar-dock-visibility.py: shows (SIGUSR1) / hides (SIGUSR2) the bar and reserves its space itself (addreserved)
+    "exclusive": false,
+    "start_hidden": true,
+    "on-sigusr1": "show",
+    "on-sigusr2": "hide",
+
+    "modules-left": ["custom/apple", "hyprland/window", "hyprland/workspaces"],
+    "modules-center": [],
+    "modules-right": [
+        "tray",
+        "custom/keepawake",
+        "power-profiles-daemon",
+        "bluetooth",
+        "network",
+        "pulseaudio",
+        "battery",
+        "custom/control",
+        "custom/notifications",
+        "clock"
+    ],
+
+    "custom/apple": {
+        "format": "\u2003\u2003",
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/apple-menu.xml",
+        "menu-actions": {
+            "about": "foot --hold -T about fastfetch",
+            "settings": "nwg-look",
+            "monitor": "foot -T btop btop",
+            "sleep": "systemctl suspend-then-hibernate",
+            "restart": "systemctl reboot",
+            "shutdown": "systemctl poweroff",
+            "lock": "loginctl lock-session",
+            "logout": "hyprctl dispatch 'hl.dsp.exit()'"
+        }
+    },
+
+    "hyprland/window": {
+        "format": "{class}",
+        "separate-outputs": true,
+        "icon": false,
+        "rewrite": {
+            "": "Finder",
+            "brave-browser": "Brave",
+            "foot": "Terminal",
+            "footclient": "Terminal",
+            "code": "Code",
+            "Code": "Code",
+            "cursor": "Cursor",
+            "obsidian": "Obsidian",
+            "org.kde.dolphin": "Dolphin",
+            "org.gnome.Nautilus": "Files",
+            "Spotify": "Spotify",
+            "spotify": "Spotify",
+            "github-desktop": "GitHub Desktop",
+            "GitHub Desktop": "GitHub Desktop",
+            "Postman": "Postman",
+            "org.pulseaudio.pavucontrol": "Sound",
+            "nwg-look": "Appearance",
+            "(.*)": "$1"
+        }
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "active": "●",
+            "default": "○"
+        },
+        "on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'e-1' })\"",
+        "on-scroll-down": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'e+1' })\"",
+        "all-outputs": false
+    },
+
+    "tray": {
+        "icon-size": 15,
+        "spacing": 10
+    },
+
+    "custom/keepawake": {
+        "exec": "~/.config/hypr/scripts/keep-awake.sh waybar",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 8,
+        "on-click": "~/.config/hypr/scripts/menu-popover.sh awake",
+        "on-click-right": "~/.config/hypr/scripts/keep-awake.sh toggle"
+    },
+
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Energy mode: {profile}",
+        "on-click": "~/.config/hypr/scripts/menu-popover.sh power",
+        "format-icons": {
+            "performance": "󱐋",
+            "balanced": "󰗑",
+            "power-saver": "󰌪"
+        }
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "{controller_alias}: {status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/hypr/scripts/menu-popover.sh bt",
+        "on-click-right": "~/.config/hypr/scripts/bt-settings.sh"
+    },
+
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤮",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "on-click": "~/.config/hypr/scripts/menu-popover.sh wifi",
+        "on-click-right": "foot -T nmtui nmtui"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "headphone": "󰋋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "{desc}: {volume}%",
+        "on-click": "~/.config/hypr/scripts/menu-popover.sh sound",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+
+    "battery": {
+        "states": { "warning": 20, "critical": 10 },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰂄",
+        "format-plugged": "{capacity}% 󰚥",
+        "format-icons": ["󰂎", "󰁻", "󰁽", "󰁿", "󰂁", "󰁹"],
+        "tooltip-format": "{timeTo}",
+        "on-click": "~/.config/hypr/scripts/menu-popover.sh battery"
+    },
+
+    "custom/control": {
+        "format": "󰒓",
+        "tooltip-format": "Control Centre",
+        "on-click": "~/.config/hypr/scripts/menu-popover.sh cc"
+    },
+    "custom/notifications": {
+        "format": "{icon}",
+        "format-icons": {
+            "none": "",
+            "notification": "<span color='#ff453a'>●</span>",
+            "dnd-none": "󰂛",
+            "dnd-notification": "󰂛<span color='#ff453a' size='small'> ●</span>",
+            "inhibited-none": "",
+            "inhibited-notification": "<span color='#ff453a'>●</span>",
+            "dnd-inhibited-none": "󰂛",
+            "dnd-inhibited-notification": "󰂛<span color='#ff453a' size='small'> ●</span>"
+        },
+        "tooltip-format": "Notifications",
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": false
+    },
+
+    "clock": {
+        "format": "{:%a %d %b   %I:%M %p}",
+        "tooltip": false,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw"
+    }
+}

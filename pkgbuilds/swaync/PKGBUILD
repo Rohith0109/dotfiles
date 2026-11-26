@@ -1,0 +1,32 @@
+# Local rebuild of extra/swaync with a macOS-style removal animation in the Control Centre
+# (card slides out to the right, then the gap closes smoothly).
+# Kept out of upgrades via IgnorePkg = swaync in /etc/pacman.conf.
+# To update: bump pkgver, refresh sha256 (updpkgsums), check the patch still applies, makepkg -si.
+pkgname=swaync
+pkgver=0.12.6
+pkgrel=1.3
+pkgdesc="Notification daemon with a GTK GUI for notifications and the control center (local: slide-out removal, calendar widget, top-aligned icons)"
+arch=('x86_64')
+url="https://github.com/ErikReider/SwayNotificationCenter"
+license=('GPL-3.0-only')
+depends=('gtk4' 'gtk4-layer-shell' 'libadwaita' 'glib2' 'libgee' 'json-glib' 'libpulse' 'granite7')
+makedepends=('meson' 'vala' 'blueprint-compiler' 'sassc' 'scdoc')
+optdepends=('gvfs: Get album art in MPRIS widget')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
+        "local-patches.patch")
+sha256sums=('0c844eb5c9524f924495bd4145e5db575096de36f3ec87fb37e4c1ed6eacb897'
+            '3272dc7a6e9a1eeef71a87ae972862c5bdbd8738c1791c77f0e0dcc6bf9bbe32')
+
+prepare() {
+  cd SwayNotificationCenter-$pkgver
+  patch -Np1 -i ../local-patches.patch
+}
+
+build() {
+  arch-meson SwayNotificationCenter-$pkgver build
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}

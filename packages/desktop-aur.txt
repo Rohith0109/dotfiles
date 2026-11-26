@@ -1,0 +1,7 @@
+# macOS-style desktop: AUR packages (install.sh builds these with yay)
+quickshell-git        # desktop clock (qs -c deskclock)
+whitesur-icon-theme   # macOS icons (dock, Launchpad)
+app2unit              # app launcher used by keybinds
+caelestia-cli         # `caelestia` command: special workspaces, record, clipboard, emoji
+# Cursor theme "sweet-cursors" is set in hyprland.lua but was not installed on the
+# original machine (it fell back to the default cursor).

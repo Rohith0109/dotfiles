@@ -1,0 +1,97 @@
+/* macOS-style menu bar */
+* {
+    font-family: "Inter", "CaskaydiaCove NF", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: rgba(48, 48, 54, 0.30);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(0, 0, 0, 0.08) 100%);
+    color: #f5f5f7;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 -1px 0 rgba(255, 255, 255, 0.09);
+}
+
+tooltip {
+    background: rgba(40, 40, 42, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+}
+tooltip label { color: #f5f5f7; padding: 2px 4px; }
+
+menu, .menu {
+    background: rgba(40, 40, 42, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    padding: 5px;
+}
+menuitem {
+    color: #f5f5f7;
+    padding: 4px 18px 4px 10px;
+    border-radius: 6px;
+}
+menuitem:hover { background: #0a84ff; }
+menu separator { background: rgba(255, 255, 255, 0.12); margin: 4px 8px; min-height: 1px; }
+
+/* every module behaves like a macOS menu bar item */
+#custom-apple, #window, #workspaces button, #tray, #custom-keepawake,
+#power-profiles-daemon, #bluetooth, #network, #pulseaudio, #battery,
+#custom-control, #custom-notifications, #clock {
+    padding: 0 9px;
+    margin: 3px 1px;
+    border-radius: 6px;
+    color: #f5f5f7;
+    background: transparent;
+}
+
+#custom-apple:hover, #custom-keepawake:hover, #power-profiles-daemon:hover,
+#bluetooth:hover, #network:hover, #pulseaudio:hover, #battery:hover,
+#custom-control:hover, #custom-notifications:hover, #clock:hover, #workspaces button:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* company logo in place of the Apple logo */
+#custom-apple {
+    background-image: url("assets/company-mark.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 31px 18px;
+    font-size: 13px;
+    padding: 0 10px 0 12px;
+    margin-left: 4px;
+}
+
+#window { font-weight: 700; padding-left: 6px; }
+
+#workspaces { margin-left: 6px; }
+#workspaces button {
+    padding: 0 4px;
+    font-size: 10px;
+    color: rgba(245, 245, 247, 0.55);
+    box-shadow: none;
+    text-shadow: none;
+}
+#workspaces button.active { color: #f5f5f7; }
+#workspaces button.urgent { color: #ff9f0a; }
+
+#custom-keepawake, #power-profiles-daemon, #bluetooth, #network,
+#pulseaudio, #custom-control {
+    font-family: "CaskaydiaCove NF", "Symbols Nerd Font";
+    font-size: 15px;
+}
+#custom-keepawake.activated { color: #ff9f0a; }
+#power-profiles-daemon.performance { color: #ff9f0a; }
+#power-profiles-daemon.power-saver { color: #30d158; }
+#bluetooth.disabled, #bluetooth.off, #network.disconnected { color: rgba(245, 245, 247, 0.4); }
+
+#battery.charging, #battery.plugged { color: #30d158; }
+#battery.warning:not(.charging) { color: #ff9f0a; }
+#battery.critical:not(.charging) { color: #ff453a; }
+
+#clock { padding-right: 14px; }
+#tray { padding: 0 6px; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }

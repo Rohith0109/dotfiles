@@ -1,0 +1,79 @@
+# macOS-style Hyprland desktop: official-repo packages (install.sh installs these)
+# compositor + session
+hyprland
+uwsm
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+sddm
+hypridle
+hyprlock
+hyprpicker
+# menu bar, dock, Launchpad, notifications, OSD, wallpaper
+waybar
+nwg-dock-hyprland
+nwg-drawer
+nwg-look
+nwg-displays
+swaybg
+swayosd
+# swaync is built from pkgbuilds/swaync (patched) — its build deps:
+gtk4
+gtk4-layer-shell
+libadwaita
+libgee
+json-glib
+libpulse
+granite7
+meson
+vala
+blueprint-compiler
+sassc
+scdoc
+# menus / Control Centre helpers (python GTK4 layer-shell apps)
+python-gobject
+python-pillow
+gtk-layer-shell
+libdbusmenu-gtk3
+jq
+libnotify
+# system services
+networkmanager
+bluez
+bluez-utils
+blueman
+pipewire-pulse
+wireplumber
+brightnessctl
+playerctl
+keyd
+earlyoom
+zram-generator
+# clipboard, screenshots, recording, launcher
+wl-clipboard
+cliphist
+grim
+slurp
+swappy
+wf-recorder
+fuzzel
+trash-cli
+# terminal + shell
+foot
+fish
+starship
+btop
+fastfetch
+dolphin
+# fonts / theme
+inter-font
+ttf-jetbrains-mono-nerd
+ttf-cascadia-code-nerd
+ttf-nerd-fonts-symbols
+noto-fonts-emoji
+# Referenced by hyprland.lua but NOT installed on the original machine
+# (they silently didn't start there). Uncomment to get them working:
+# gnome-keyring
+# polkit-gnome
+# gammastep
+# geoclue
+# ydotool

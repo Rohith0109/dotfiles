@@ -1,0 +1,1 @@
+EARLYOOM_ARGS="-m 5 -s 10 -r 3600 --prefer (^|/)(brave|chrome|node|electron) --avoid (^|/)(Hyprland|foot|systemd|sshd|Xwayland|waybar)$"

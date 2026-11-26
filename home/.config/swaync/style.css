@@ -1,0 +1,219 @@
+/* macOS-style Notification Centre */
+@define-color glass rgba(66, 66, 72, 0.50);
+@define-color glass-hi rgba(96, 96, 102, 0.60);
+@define-color tile rgba(255, 255, 255, 0.11);
+@define-color text #f5f5f7;
+@define-color subtext rgba(235, 235, 245, 0.62);
+@define-color accent #0a84ff;
+@define-color border rgba(255, 255, 255, 0.16);
+
+* {
+  font-family: "Inter", "CaskaydiaCove NF", sans-serif;
+  color: @text;
+}
+
+/* ---------- popups ---------- */
+.notification-row { outline: none; margin: 0; padding: 0; background: transparent; }
+.notification-row:focus, .notification-row:hover { background: transparent; }
+
+.notification-background { padding: 6px 10px; background: transparent; }
+
+.notification {
+  background-color: rgba(30, 30, 36, 0.36);
+  background-image: radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.13), transparent 55%),
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0.01) 68%, rgba(0, 0, 0, 0.10) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.26) rgba(255, 255, 255, 0.13) rgba(255, 255, 255, 0.07) rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+              inset 0 12px 18px -12px rgba(255, 255, 255, 0.12), inset 0 -12px 18px -12px rgba(0, 0, 0, 0.24),
+              0 0 0 1px rgba(0, 0, 0, 0.28), 0 8px 18px -4px rgba(0, 0, 0, 0.27);
+  padding: 0;
+  margin: 6px 10px;
+}
+.notification.critical { border: 1px solid rgba(255, 69, 58, 0.6); }
+
+.notification-default-action, .notification-content { background: transparent; border-radius: 18px; padding: 10px 12px; }
+.notification-default-action:hover { background: rgba(255, 255, 255, 0.04); }
+
+.image { border-radius: 10px; margin-right: 10px; }
+.app-icon { -gtk-icon-shadow: none; }
+
+.summary { font-size: 13px; font-weight: 700; color: @text; }
+.time { font-size: 11px; color: @subtext; margin-right: 22px; }
+.body { font-size: 13px; color: @text; }
+.body link, .body a { color: @subtext; font-size: 11px; }
+
+.close-button {
+  background: @glass-hi;
+  color: @text;
+  border: 1px solid @border;
+  border-radius: 100px;
+  min-width: 20px; min-height: 20px;
+  margin: 6px; padding: 0;
+  box-shadow: none;
+}
+.close-button:hover { background: rgba(110, 110, 115, 0.9); }
+
+.notification-action, .notification-action button {
+  background: @tile;
+  border: none;
+  border-radius: 10px;
+  margin: 0 4px 8px 4px;
+  color: @text;
+}
+.notification-action:hover, .notification-action button:hover { background: rgba(255, 255, 255, 0.16); }
+
+.inline-reply-entry { background: @tile; border: 1px solid @border; border-radius: 10px; color: @text; caret-color: @accent; }
+.inline-reply-button { background: @accent; border-radius: 10px; border: none; margin-left: 6px; }
+
+.notification-group { background: transparent; }
+.notification-group-headers, .notification-group-header { color: @subtext; font-weight: 600; }
+.notification-group-collapse-button, .notification-group-close-all-button {
+  background: @glass-hi; border: 1px solid @border; border-radius: 100px; margin: 0 6px;
+}
+
+/* ---------- control centre ---------- */
+.control-center {
+  background-color: rgba(30, 30, 36, 0.34);
+  background-image: radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.13), transparent 55%),
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.05) 34%, rgba(255, 255, 255, 0.01) 68%, rgba(0, 0, 0, 0.10) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.26) rgba(255, 255, 255, 0.13) rgba(255, 255, 255, 0.07) rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+              inset 0 12px 18px -12px rgba(255, 255, 255, 0.12), inset 0 -12px 18px -12px rgba(0, 0, 0, 0.24),
+              0 0 0 1px rgba(0, 0, 0, 0.28), 0 12px 28px -6px rgba(0, 0, 0, 0.28);
+  padding: 10px;
+}
+.control-center-list { background: transparent; }
+.control-center-list-placeholder { opacity: 0.5; }
+.blank-window { background: transparent; }
+
+.widget-buttons-grid {
+  background: @tile;
+  border-radius: 16px;
+  padding: 8px;
+  margin: 4px 4px 8px 4px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button,
+.widget-buttons-grid button {
+  background: rgba(255, 255, 255, 0.10);
+  border: none;
+  border-radius: 100px;
+  min-width: 44px; min-height: 44px;
+  margin: 4px;
+  font-family: "CaskaydiaCove NF";
+  font-size: 18px;
+  box-shadow: none;
+}
+.widget-buttons-grid button:hover { background: rgba(255, 255, 255, 0.18); }
+.widget-buttons-grid button.toggle:checked,
+.widget-buttons-grid button:checked { background: @accent; }
+
+.widget-volume, .widget-backlight {
+  background: @tile;
+  border-radius: 16px;
+  padding: 8px 14px;
+  margin: 4px;
+}
+.widget-volume label, .widget-backlight label { font-family: "CaskaydiaCove NF"; font-size: 17px; margin-right: 6px; }
+scale trough { background: rgba(255, 255, 255, 0.14); border-radius: 100px; min-height: 22px; }
+scale highlight { background: #f5f5f7; border-radius: 100px; }
+scale slider { background: #ffffff; border-radius: 100px; min-width: 22px; min-height: 22px; box-shadow: 0 1px 4px rgba(0,0,0,.4); margin: 0; }
+
+.widget-mpris { margin: 4px; }
+.widget-mpris-player {
+  background: @tile;
+  border-radius: 16px;
+  padding: 10px;
+}
+.widget-mpris-album-art { border-radius: 10px; }
+.widget-mpris-title { font-weight: 700; font-size: 13px; }
+.widget-mpris-subtitle { color: @subtext; font-size: 12px; }
+.widget-mpris button { background: transparent; border: none; border-radius: 100px; }
+.widget-mpris button:hover { background: rgba(255, 255, 255, 0.12); }
+
+.widget-title { margin: 14px 8px 4px 8px; font-size: 15px; font-weight: 700; }
+.widget-title > button {
+  background: @tile; border: none; border-radius: 100px;
+  padding: 2px 12px; font-size: 12px; font-weight: 600;
+}
+.widget-title > button:hover { background: rgba(255, 255, 255, 0.18); }
+
+.widget-dnd { margin: 4px 8px 8px 8px; font-size: 13px; color: @subtext; }
+.widget-dnd > switch { background: rgba(255, 255, 255, 0.16); border-radius: 100px; border: none; }
+.widget-dnd > switch:checked { background: @accent; }
+.widget-dnd > switch slider { background: #ffffff; border-radius: 100px; }
+
+/* keep popups below the 30 px Waybar menu bar (+8 px gap, minus row padding) */
+.floating-notifications { background: transparent; margin-top: 32px; }
+
+/* ---------- notifications inside the Control Centre: align with the tiles ---------- */
+.control-center .notification-row .notification-background { padding: 0; }
+.control-center .notification-row .notification-background .notification {
+  margin: 4px 0;
+  background: @tile;
+  border: none;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.control-center .notification.critical { border: 1px solid rgba(255, 69, 58, 0.5); }
+.control-center .notification-default-action,
+.control-center .notification-content { border-radius: 16px; padding: 8px 10px; }
+.control-center .notification-group { margin: 0; padding: 0; box-shadow: none; }
+.control-center .notification-group-headers,
+.control-center .notification-group-buttons { margin: 0 8px; }
+.control-center .notification-group.collapsed .notification-row .notification { background: rgba(82, 82, 88, 0.85); }
+.control-center .notification-group-close-button .close-button { margin: 6px; }
+.widget-dnd { margin: 4px 8px 4px 8px; }
+
+/* one shared edge: tiles inset to match the notification list (swaync insets it in code) */
+.control-center .widget-buttons-grid,
+.control-center .widget-volume,
+.control-center .widget-backlight,
+.control-center .widget-mpris { margin-left: 15px; margin-right: 15px; }
+.control-center .widget-title { margin-left: 15px; margin-right: 15px; }
+.control-center .widget-dnd { margin-left: 15px; margin-right: 15px; }
+
+/* macOS-style overlay scrollbar: no track or arrows, thin rounded thumb */
+.control-center scrollbar { background: transparent; border: none; box-shadow: none; }
+.control-center scrollbar button { min-width: 0; min-height: 0; padding: 0; margin: 0; border: none; background: none; opacity: 0; }
+.control-center scrollbar slider {
+  min-width: 5px; min-height: 30px; margin: 3px 2px;
+  border: none; border-radius: 100px; background: rgba(255, 255, 255, 0.32);
+}
+.control-center scrollbar.overlay-indicator:not(.hovering) slider { min-width: 4px; background: rgba(255, 255, 255, 0.26); }
+.control-center scrollbar:hover slider, .control-center scrollbar.dragging slider { min-width: 7px; background: rgba(255, 255, 255, 0.50); }
+
+/* ---------- Notification Center calendar widget (local swaync patch) ---------- */
+.control-center .widget-calendar {
+  background: @tile; border-radius: 16px; padding: 12px 10px 8px 10px;
+  margin: 8px 15px 4px 15px;
+}
+.widget-calendar .cal-header { margin: 0 4px 6px 4px; }
+.widget-calendar .cal-month { font-size: 15px; font-weight: 700; }
+.widget-calendar .cal-year  { font-size: 15px; font-weight: 400; color: @subtext; }
+.widget-calendar .cal-nav {
+  min-width: 24px; min-height: 24px; padding: 0; border: none; box-shadow: none;
+  border-radius: 100px; background: rgba(255, 255, 255, 0.10); font-size: 14px;
+}
+.widget-calendar .cal-nav:hover { background: rgba(255, 255, 255, 0.18); }
+.widget-calendar .cal-today-btn {
+  min-height: 24px; padding: 0 10px; border: none; box-shadow: none;
+  border-radius: 100px; background: rgba(255, 255, 255, 0.10); font-size: 12px; font-weight: 600;
+}
+.widget-calendar .cal-today-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.widget-calendar .cal-today-btn.away { background: @accent; }
+.widget-calendar .cal-wd { font-size: 11px; font-weight: 600; color: @subtext; min-height: 22px; }
+.widget-calendar .cal-wd.weekend { color: rgba(235, 235, 245, 0.38); }
+.widget-calendar .cal-day {
+  min-width: 32px; min-height: 32px; padding: 0; margin: 1px;
+  border-radius: 100px; border: none; box-shadow: none; background: transparent;
+  font-size: 13px; font-weight: 500;
+}
+.widget-calendar .cal-day:hover { background: rgba(255, 255, 255, 0.10); }
+.widget-calendar .cal-day.weekend { color: @subtext; }
+.widget-calendar .cal-day.other { color: rgba(235, 235, 245, 0.26); }
+.widget-calendar .cal-day.today { background: @accent; color: #ffffff; font-weight: 700; }
+.widget-calendar .cal-day.today:hover { background: #3399ff; }
