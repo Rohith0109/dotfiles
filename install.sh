@@ -118,7 +118,14 @@ done
 
 # --------------------------------------------------------------- services --
 say "Enabling services"
-sudo systemctl enable NetworkManager bluetooth keyd earlyoom sddm
+sudo systemctl enable NetworkManager bluetooth keyd earlyoom
+# Only one display manager can own display-manager.service. Keep an existing one
+# (GDM, LightDM, plasmalogin, …) — Hyprland shows up in its session list too.
+if dm=$(readlink /etc/systemd/system/display-manager.service 2>/dev/null); then
+    echo "  keeping existing login screen: $(basename "$dm") (pick Hyprland in its session menu)"
+else
+    sudo systemctl enable sddm
+fi
 sudo systemctl daemon-reload   # zram-generator picks up its config on next boot
 
 link_configs

@@ -6,9 +6,10 @@ A Hyprland 0.57+ desktop made to look and feel like macOS. It has a Waybar menu 
 
 ```sh
 # 1. Install Arch (base, linux, linux-firmware, networkmanager) and create your user.
-# 2. Log in as that user, then:
-sudo pacman -S --needed git
-git clone <this repo> ~/dotfiles
+# 2. Log in as that user, then (the repo is private, so log in to GitHub first):
+sudo pacman -S --needed git github-cli
+gh auth login
+git clone https://github.com/Rohith0109/dotfiles ~/dotfiles
 cd ~/dotfiles
 ./install.sh               # desktop only
 ./install.sh --with-apps   # desktop + every app from the original machine
@@ -22,7 +23,7 @@ cd ~/dotfiles
 | Packages | `packages/desktop-repo.txt` (pacman) and `packages/desktop-aur.txt` (yay; yay is bootstrapped if missing) |
 | swaync | builds `pkgbuilds/swaync` (slide-out animation, calendar widget, top-aligned icons) and pins it with `IgnorePkg = swaync` |
 | /etc | copies `system/`: keyd Alt/Ctrl swap, zram (RAM/2, zstd), earlyoom, the pacman hook that checks the pinned swaync |
-| Services | NetworkManager, bluetooth, keyd, earlyoom, sddm; masks dunst so swaync owns notifications |
+| Services | NetworkManager, bluetooth, keyd, earlyoom, and sddm (only if no other login screen is set up); masks dunst so swaync owns notifications |
 | Links | symlinks every path in `links.txt` to `home/<path>` and sets the wallpaper |
 
 ## Day to day
