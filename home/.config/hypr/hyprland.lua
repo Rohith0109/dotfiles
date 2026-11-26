@@ -226,6 +226,7 @@ local function startup()
         "/.config/nwg-dock-hyprland/launchpad.svg -c nwg-drawer")
     run("uwsm app -- nwg-drawer -r -wm uwsm -fm dolphin -term foot -ovl -nofs -nocats -c 7 -is 80 -spacing 36")
     run("uwsm app -- qs -c deskclock")
+    run("uwsm app -- krunner -d")   -- Spotlight, resident so Super+Space opens instantly
     run("uwsm app -- hypridle")
     run("uwsm app -- swayosd-server")
     run("uwsm app -- " .. scripts .. "/battery-alert.sh")
@@ -378,7 +379,7 @@ bind("SUPER + period",           exec("pkill fuzzel || caelestia emoji -p"))
 hl.bind("CTRL + SHIFT + ALT + V", exec([[sleep 0.5s && ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"]]), L)
 
 -- macOS desktop (was macos.conf)
-bind("SUPER + space",        exec("nwg-drawer"))                         -- Launchpad
+bind("SUPER + space",        exec(scripts .. "/spotlight.sh"))  -- Spotlight (Launchpad = tap Super)
 bind("SUPER + A",            exec("nwg-drawer"))
 hl.bind("CTRL + ALT + Delete", exec(scripts .. "/power-menu.sh"))
 hl.bind("CTRL + ALT + C",    exec("swaync-client -C"), L)                -- clear notifications
@@ -481,6 +482,7 @@ lr("caelestia-(drawers|background)", { animation = "fade" })
 lr("caelestia-drawers", { blur = true, ignore_alpha = 0.57 })
 -- macOS glass on bar, menus, notifications, dock, Launchpad, OSD
 lr("waybar",                     { blur = true, ignore_alpha = 0.05 })
+lr("krunner",                    { blur = true, ignore_alpha = 0.3, animation = "popin 90%" })   -- Spotlight
 lr("swaync-control-center",      { blur = true, ignore_alpha = 0.3, animation = "slide right" })
 lr("swaync-notification-window", { blur = true, ignore_alpha = 0.3 })
 lr("macos-calendar",             { blur = true, ignore_alpha = 0.3, animation = "popin 94%" })

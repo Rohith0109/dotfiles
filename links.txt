@@ -23,3 +23,4 @@
 .config/Kvantum/WhiteSurDark
 .config/Kvantum/kvantum.kvconfig
 .local/share/color-schemes/WhiteSurDark.colors
+.local/share/plasma/desktoptheme/WhiteSur-dark

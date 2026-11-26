@@ -109,6 +109,24 @@ EOF
     $k --file "$d" --group IconsMode --key PreviewSize 64
     $k --file "$d" --group PlacesPanel --key IconSize 16
     command -v xdg-mime >/dev/null && xdg-mime default org.kde.dolphin.desktop inode/directory
+    # Spotlight (Super+Space) = KRunner: centred, WhiteSur-dark Plasma theme
+    $k --file "$HOME/.config/plasmarc"  --group Theme   --key name WhiteSur-dark
+    $k --file "$HOME/.config/krunnerrc" --group General --key FreeFloating true
+    $k --file "$HOME/.config/krunnerrc" --group General --key ActivateWhenTypingOnDesktop false
+    # File results: filenames only, in the usual folders (not all of ~)
+    local b="$HOME/.config/baloofilerc"
+    if ! grep -q '^folders' "$b" 2>/dev/null; then
+        cat > "$b" <<'BALOO'
+[Basic Settings]
+Indexing-Enabled=true
+
+[General]
+exclude folders[$e]=$HOME/
+folders[$e]=$HOME/Desktop/,$HOME/Documents/,$HOME/Downloads/,$HOME/Pictures/,$HOME/Music/,$HOME/Videos/,$HOME/projects/,$HOME/obsidian/
+only basic indexing=true
+BALOO
+        systemctl --user start kde-baloo.service 2>/dev/null || true
+    fi
     # Finder-like sidebar: favourites, hide Remote / Recent / Tags / Search groups.
     # The file only exists after Dolphin has run once; re-run --link-only after that.
     local x="$HOME/.local/share/user-places.xbel"
