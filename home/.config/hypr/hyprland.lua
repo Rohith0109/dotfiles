@@ -43,7 +43,7 @@ for i = 1, 10 do
 end
 -- single window / fullscreen workspaces keep the bar + dock clearance
 hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = macGaps })
-hl.workspace_rule({ workspace = "f[1]s[false]",   gaps_out = sideGap })
+hl.workspace_rule({ workspace = "f[1]",           gaps_out = sideGap })   -- incl. scratchpads (Super+R/M/S)
 
 ----------------------------------------------------------------------- env --
 hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
