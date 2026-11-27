@@ -29,6 +29,7 @@ window.cal-window { background: transparent; }
   background: rgba(58, 58, 64, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
+  backdrop-filter: blur(20px);   /* GTK >= 4.24: asks Hyprland to blur behind (ext-background-effect) */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   padding: 14px 14px 12px 14px;
   margin: 8px;

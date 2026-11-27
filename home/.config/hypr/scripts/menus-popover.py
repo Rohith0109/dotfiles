@@ -44,6 +44,7 @@ window.menu-window { background: transparent; }
   border: 1px solid rgba(255, 255, 255, 0.20);
   border-color: rgba(255, 255, 255, 0.26) rgba(255, 255, 255, 0.13) rgba(255, 255, 255, 0.07) rgba(255, 255, 255, 0.13);
   border-radius: 18px;
+  backdrop-filter: blur(20px);   /* GTK >= 4.24: asks Hyprland to blur behind (ext-background-effect) */
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), inset 0 -1px 0 rgba(0, 0, 0, 0.30),
               inset 0 12px 18px -12px rgba(255, 255, 255, 0.12), inset 0 -12px 18px -12px rgba(0, 0, 0, 0.24),
               0 0 0 1px rgba(0, 0, 0, 0.28), 0 9px 20px -4px rgba(0, 0, 0, 0.28);
