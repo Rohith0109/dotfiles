@@ -13,7 +13,7 @@ set disabled (hyprctl monitors all -j | python3 -c "import json,sys; ms=json.loa
 
 if test "$disabled" = "True"
     # Re-enable laptop screen, move workspaces 6-10 back to it, ensure 1-5 stay on external
-    hyprctl eval 'hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })'
+    hyprctl eval 'hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1, disabled = false })'
     sleep 1
     for ws in 6 7 8 9 10
         hyprctl dispatch "hl.dsp.workspace.move({ workspace = \"$ws\", monitor = \"eDP-1\" })"
