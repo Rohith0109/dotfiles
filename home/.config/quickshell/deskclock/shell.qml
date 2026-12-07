@@ -19,6 +19,16 @@ ShellRoot {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
+    // Quote card, bottom-right (QuoteCard.qml, quotes in quotes.js)
+    Variants {
+        model: Quickshell.screens
+        QuoteCard {
+            required property var modelData
+            screenModel: modelData
+            now: clock.date
+        }
+    }
+
     Variants {
         model: Quickshell.screens
 
