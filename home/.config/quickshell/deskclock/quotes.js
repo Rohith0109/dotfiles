@@ -55,5 +55,6 @@ var list = [
     { t: "Show them where you belong, or they\u2019ll decide for you.", a: "Unknown" },
     { t: "Practice like you\u2019ve never won. Perform like you\u2019ve never lost.", a: "Unknown" },
     { t: "Never lie to yourself \u2014 it leads to the worst decisions of your life.", a: "Unknown" },
-    { t: "Every excuse you make is a brick in the walls of your own prison.", a: "Unknown" }
+    { t: "Every excuse you make is a brick in the walls of your own prison.", a: "Unknown" },
+    { t: "Even the darkest night will end, and the sun will rise.", a: "Victor Hugo (attributed)" }
 ];
