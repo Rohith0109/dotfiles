@@ -16,6 +16,7 @@
     "modules-center": [],
     "modules-right": [
         "tray",
+        "custom/colorpicker",
         "custom/keepawake",
         "power-profiles-daemon",
         "bluetooth",
@@ -84,6 +85,12 @@
     "tray": {
         "icon-size": 15,
         "spacing": 10
+    },
+
+    "custom/colorpicker": {
+        "format": "󰈊",
+        "tooltip-format": "Pick a colour from the screen (hex is copied)",
+        "on-click": "~/.config/hypr/scripts/color-picker.sh"
     },
 
     "custom/keepawake": {
