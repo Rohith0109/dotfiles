@@ -42,5 +42,18 @@ var list = [
     { t: "Almost everything will work again if you unplug it for a few minutes, including you.", a: "Anne Lamott" },
     { t: "Clear is kind. Unclear is unkind.", a: "Brené Brown" },
     { t: "Small deeds done are better than great deeds planned.", a: "Peter Marshall" },
-    { t: "Slow is smooth, and smooth is fast.", a: "Navy SEAL saying" }
+    { t: "Slow is smooth, and smooth is fast.", a: "Navy SEAL saying" },
+    // ---- added by you ----
+    { t: "Big dreams require the biggest sacrifices \u2014 even heaven demands death.", a: "Unknown" },
+    { t: "Don\u2019t wake up to watch the sunrise. Wake up early and let the sun watch you rise.", a: "Unknown" },
+    { t: "If you don\u2019t sacrifice for what you want, what you want becomes the sacrifice.", a: "Unknown" },
+    { t: "Act like you know nothing. Win like you planned everything.", a: "Unknown" },
+    { t: "If my wings melt, at least I\u2019ll know I nearly touched the sun.", a: "Unknown" },
+    { t: "If ocean water were sweet, people would have bottled it too. Its saltiness is its freedom.", a: "Unknown" },
+    { t: "No one likes watching a main character who sits around and does nothing.", a: "Unknown" },
+    { t: "Until death, all defeat is psychological.", a: "Unknown" },
+    { t: "Show them where you belong, or they\u2019ll decide for you.", a: "Unknown" },
+    { t: "Practice like you\u2019ve never won. Perform like you\u2019ve never lost.", a: "Unknown" },
+    { t: "Never lie to yourself \u2014 it leads to the worst decisions of your life.", a: "Unknown" },
+    { t: "Every excuse you make is a brick in the walls of your own prison.", a: "Unknown" }
 ];
