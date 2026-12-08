@@ -1153,6 +1153,7 @@ class ControlCentreMenu(MenuWindow):
     wpctl get-volume @DEFAULT_AUDIO_SOURCE@ 2>/dev/null | grep -q MUTED && echo MIC=off || echo MIC=on
     echo "BRIGHT=$(brightnessctl -m 2>/dev/null | cut -d, -f4 | tr -d %)"
     echo "VOL=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null)"
+    echo "MIRROR=$(~/.config/hypr/scripts/screen-mirror.sh status)"
     echo "MEDIA=$(playerctl metadata --format '{{status}}|{{xesam:artist}}|{{xesam:title}}' 2>/dev/null)"
     """
     PROFILE_NAMES = {"power-saver": ("󰌪", "Low Power"), "balanced": ("󰗑", "Balanced"),
@@ -1220,6 +1221,10 @@ class ControlCentreMenu(MenuWindow):
         r2.append(self._tile(self._item("mic", "󰍬", "Microphone",
                                         lambda: self._toggle("mic"), lambda: self._toggle("mic"))))
         root.append(r2)
+
+        # Screen Mirroring (laptop screen shown on the external display)
+        root.append(self._tile(self._item("mirror", "󰍺", "Screen Mirroring",
+                                          lambda: self._toggle("mirror"), lambda: self._toggle("mirror"))))
 
         # Display + Sound sliders
         self.bright = ThrottledScale(lambda v: run(["brightnessctl", "-q", "set", f"{max(v, 1)}%"]))
@@ -1322,6 +1327,12 @@ class ControlCentreMenu(MenuWindow):
         mic = st.get("MIC") == "on"
         self.items["mic"][0].set_label("󰍬" if mic else "󰍭")
         self._set("mic", mic, "On" if mic else "Muted")
+        mir = (st.get("MIRROR") or "none").split()
+        if mir[0] == "none":
+            self._set("mirror", False, "No external display")
+        else:
+            self._set("mirror", mir[0] == "on",
+                      f"Mirroring to {mir[1]}" if mir[0] == "on" else f"Off · {mir[1]}")
         try:
             self.bright.set(int(st.get("BRIGHT", "0")))
         except ValueError:
@@ -1362,6 +1373,12 @@ class ControlCentreMenu(MenuWindow):
             want = st.get("MIC") != "on"
             st["MIC"] = "on" if want else "off"
             argv = ["wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "0" if want else "1"]
+        elif key == "mirror":
+            mir = (st.get("MIRROR") or "none").split()
+            if mir[0] == "none":
+                return
+            st["MIRROR"] = ("off " if mir[0] == "on" else "on ") + mir[1]
+            argv = [f"{s}/screen-mirror.sh", "toggle"]
         else:
             return
         self._paint()
